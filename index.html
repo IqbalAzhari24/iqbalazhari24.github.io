@@ -45,6 +45,12 @@ nav a:hover{text-decoration:underline}
 .project{display:grid;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
 .project>div{display:grid;gap:14px}
 .shot{border:1px solid var(--line);border-radius:7px}
+.shot{position:relative}
+.hand path{fill:none;stroke:#8fc4ba;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hand circle{fill:#fff}
+.pause{display:none;position:absolute;right:4px;bottom:0;align-items:center;gap:8px;min-height:44px;padding:0 12px;color:#fff;font-size:15px;cursor:pointer}
+.pause input{width:18px;height:18px;margin:0;accent-color:#8fc4ba}
+.pause :focus-visible{outline-color:#fff}
 .stack,.date{color:var(--soft)}
 .stack{font-size:16px}
 .cols{display:grid;grid-template-columns:1fr 2.4fr;gap:28px 5vw}
@@ -63,8 +69,6 @@ dd+dt{margin-top:14px}
 @media screen and (prefers-reduced-motion:no-preference){
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @keyframes slide{from{opacity:0;transform:translateX(36px)}}
-@keyframes draw{from{stroke-dashoffset:1}}
-@keyframes appear{from{opacity:0}}
 .intro>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
 .intro>:nth-child(2){animation-delay:.12s}
 .intro>:nth-child(3){animation-delay:.24s}
@@ -72,16 +76,30 @@ dd+dt{margin-top:14px}
 nav a{background:linear-gradient(#fff,#fff) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .25s}
 nav a:hover{text-decoration:none;background-size:100% 2px}
 .shot{overflow:hidden}
-.shot>*{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.project:hover .shot>*{transform:scale(1.04)}
+.shot>img,.shot>svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.project:hover .shot>:is(img,svg){transform:scale(1.04)}
+/* Each joint slides toward the one below while its bone shortens by the same share, so they stay joined. */
+@keyframes fold{0%,20%,85%,100%{transform:none}45%,60%{transform:translate(calc(var(--x)*var(--k)),calc(var(--y)*var(--k)))}}
+@keyframes shorten{0%,20%,85%,100%{transform:none}45%,60%{transform:scale(calc(1 - var(--k)))}}
+@keyframes tuck{0%,20%,85%,100%{transform:none}45%,60%{transform:rotate(38deg)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.pause{display:flex}
+.hand{transform-origin:200px 440px;animation:sway 3.5s ease-in-out infinite alternate}
+.finger{--k:.5;--d:0s}
+.finger>g>*{--k:1.1}
+.finger>g>g>*{--k:1.5}
+.finger:nth-of-type(2){--d:.25s}
+.finger:nth-of-type(3){--d:.5s}
+.finger:nth-of-type(4){--d:.75s}
+.finger g{animation:fold 7s var(--d) ease-in-out infinite}
+.finger path{animation:shorten 7s var(--d) ease-in-out infinite}
+.thumb{animation:tuck 7s .9s ease-in-out infinite}
+.shot:has(:checked) *{animation-play-state:paused}
 .btn{transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 /* Browsers without scroll-driven animation show everything at once. */
 @supports(animation-timeline:view()){
 main h2,.project>div,.cols>div,main dl>*,main li,footer h2{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0px entry 120px}
-.shot{view-timeline:--shot}
-.bones{stroke-dasharray:1;animation:draw linear both;animation-timeline:--shot;animation-range:entry 40% cover 50%}
-.joints{animation:appear linear both;animation-timeline:--shot;animation-range:entry 40% cover 40%}
 }
 }
 </style>
@@ -134,11 +152,18 @@ main h2,.project>div,.cols>div,main dl>*,main li,footer h2{animation:rise linear
 </div>
 </article>
 <article class="project">
-<div class="shot"><svg viewBox="-190 0 768 480" role="img" aria-label="Diagram of a hand with its 21 tracked joints marked">
-<path fill="#0f3d38" d="M-190 0h768v480h-768z"/>
-<path class="bones" pathLength="1" fill="none" stroke="#8fc4ba" stroke-width="3" stroke-linejoin="round" d="M200 440 140 400 95 350 62 305 40 272M200 440 140 255 122 175 113 125 106 80M140 255 190 240 238 252 282 285 200 440M190 240 187 150 186 92 185 45M238 252 248 168 254 115 259 72M282 285 308 220 324 178 338 142"/>
-<path class="joints" stroke="#fff" stroke-width="13" stroke-linecap="round" d="M200 440h0M140 400h0M95 350h0M62 305h0M40 272h0M140 255h0M122 175h0M113 125h0M106 80h0M190 240h0M187 150h0M186 92h0M185 45h0M238 252h0M248 168h0M254 115h0M259 72h0M282 285h0M308 220h0M324 178h0M338 142h0"/>
-</svg></div>
+<div class="shot"><svg viewBox="0 0 768 480" role="img" aria-label="Diagram of a hand with its 21 tracked joints marked, folding and opening its fingers">
+<path fill="#0f3d38" d="M0 0h768v480H0z"/>
+<g transform="translate(190)"><g class="hand">
+<path d="M200 440 140 255 190 240 238 252 282 285Z"/>
+<g class="finger"><path style="transform-origin:140px 255px" d="M140 255 122 175"/><g style="--x:18px;--y:80px"><path style="transform-origin:122px 175px" d="M122 175 113 125"/><g style="--x:9px;--y:50px"><path style="transform-origin:113px 125px" d="M113 125 106 80"/><g style="--x:7px;--y:45px"><circle cx="106" cy="80" r="6.5"/></g><circle cx="113" cy="125" r="6.5"/></g><circle cx="122" cy="175" r="6.5"/></g><circle cx="140" cy="255" r="6.5"/></g>
+<g class="finger"><path style="transform-origin:190px 240px" d="M190 240 187 150"/><g style="--x:3px;--y:90px"><path style="transform-origin:187px 150px" d="M187 150 186 92"/><g style="--x:1px;--y:58px"><path style="transform-origin:186px 92px" d="M186 92 185 45"/><g style="--x:1px;--y:47px"><circle cx="185" cy="45" r="6.5"/></g><circle cx="186" cy="92" r="6.5"/></g><circle cx="187" cy="150" r="6.5"/></g><circle cx="190" cy="240" r="6.5"/></g>
+<g class="finger"><path style="transform-origin:238px 252px" d="M238 252 248 168"/><g style="--x:-10px;--y:84px"><path style="transform-origin:248px 168px" d="M248 168 254 115"/><g style="--x:-6px;--y:53px"><path style="transform-origin:254px 115px" d="M254 115 259 72"/><g style="--x:-5px;--y:43px"><circle cx="259" cy="72" r="6.5"/></g><circle cx="254" cy="115" r="6.5"/></g><circle cx="248" cy="168" r="6.5"/></g><circle cx="238" cy="252" r="6.5"/></g>
+<g class="finger"><path style="transform-origin:282px 285px" d="M282 285 308 220"/><g style="--x:-26px;--y:65px"><path style="transform-origin:308px 220px" d="M308 220 324 178"/><g style="--x:-16px;--y:42px"><path style="transform-origin:324px 178px" d="M324 178 338 142"/><g style="--x:-14px;--y:36px"><circle cx="338" cy="142" r="6.5"/></g><circle cx="324" cy="178" r="6.5"/></g><circle cx="308" cy="220" r="6.5"/></g><circle cx="282" cy="285" r="6.5"/></g>
+<path d="M200 440 140 400"/>
+<g class="thumb" style="transform-origin:140px 400px"><path d="M140 400 95 350"/><g class="thumb" style="transform-origin:95px 350px"><path d="M95 350 62 305 40 272"/><circle cx="62" cy="305" r="6.5"/><circle cx="40" cy="272" r="6.5"/><circle cx="95" cy="350" r="6.5"/></g><circle cx="140" cy="400" r="6.5"/></g><circle cx="200" cy="440" r="6.5"/>
+</g></g>
+</svg><label class="pause"><input type="checkbox" id="pause-hand"> Pause</label></div>
 <div>
 <h3>Sign Language Translator</h3>
 <p>Recognises 10 Bahasa Isyarat Malaysia signs from a webcam, then shows and speaks the word. It tracks 21 joints on the hand, and a small neural network reads the movement.</p>
