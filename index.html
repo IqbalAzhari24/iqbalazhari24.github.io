@@ -60,6 +60,30 @@ dl{grid-template-columns:1fr;gap:2px}
 dd+dt{margin-top:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes slide{from{opacity:0;transform:translateX(36px)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes appear{from{opacity:0}}
+.intro>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.intro>:nth-child(2){animation-delay:.12s}
+.intro>:nth-child(3){animation-delay:.24s}
+.facts{animation:slide .8s .35s cubic-bezier(.2,.7,.2,1) backwards}
+nav a{background:linear-gradient(#fff,#fff) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .25s}
+nav a:hover{text-decoration:none;background-size:100% 2px}
+.shot{overflow:hidden}
+.shot>*{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.project:hover .shot>*{transform:scale(1.04)}
+.btn{transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+/* Browsers without scroll-driven animation show everything at once. */
+@supports(animation-timeline:view()){
+main h2,.project>div,.cols>div,main dl>*,main li,footer h2{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0px entry 120px}
+.shot{view-timeline:--shot}
+.bones{stroke-dasharray:1;animation:draw linear both;animation-timeline:--shot;animation-range:entry 40% cover 50%}
+.joints{animation:appear linear both;animation-timeline:--shot;animation-range:entry 40% cover 40%}
+}
+}
 </style>
 </head>
 <body>
@@ -112,8 +136,8 @@ dd+dt{margin-top:14px}
 <article class="project">
 <div class="shot"><svg viewBox="-190 0 768 480" role="img" aria-label="Diagram of a hand with its 21 tracked joints marked">
 <path fill="#0f3d38" d="M-190 0h768v480h-768z"/>
-<path fill="none" stroke="#8fc4ba" stroke-width="3" stroke-linejoin="round" d="M200 440 140 400 95 350 62 305 40 272M200 440 140 255 122 175 113 125 106 80M140 255 190 240 238 252 282 285 200 440M190 240 187 150 186 92 185 45M238 252 248 168 254 115 259 72M282 285 308 220 324 178 338 142"/>
-<path stroke="#fff" stroke-width="13" stroke-linecap="round" d="M200 440h0M140 400h0M95 350h0M62 305h0M40 272h0M140 255h0M122 175h0M113 125h0M106 80h0M190 240h0M187 150h0M186 92h0M185 45h0M238 252h0M248 168h0M254 115h0M259 72h0M282 285h0M308 220h0M324 178h0M338 142h0"/>
+<path class="bones" pathLength="1" fill="none" stroke="#8fc4ba" stroke-width="3" stroke-linejoin="round" d="M200 440 140 400 95 350 62 305 40 272M200 440 140 255 122 175 113 125 106 80M140 255 190 240 238 252 282 285 200 440M190 240 187 150 186 92 185 45M238 252 248 168 254 115 259 72M282 285 308 220 324 178 338 142"/>
+<path class="joints" stroke="#fff" stroke-width="13" stroke-linecap="round" d="M200 440h0M140 400h0M95 350h0M62 305h0M40 272h0M140 255h0M122 175h0M113 125h0M106 80h0M190 240h0M187 150h0M186 92h0M185 45h0M238 252h0M248 168h0M254 115h0M259 72h0M282 285h0M308 220h0M324 178h0M338 142h0"/>
 </svg></div>
 <div>
 <h3>Sign Language Translator</h3>
