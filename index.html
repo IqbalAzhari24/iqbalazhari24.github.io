@@ -5,83 +5,98 @@
 <meta name="viewport" content="width=device-width">
 <title>Ahmad Iqbal Azhari</title>
 <meta name="description" content="Portfolio of Ahmad Iqbal Azhari, a software engineering student in Malaysia who builds web systems from database to screen.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='5' fill='%23ff5a36'/></svg>">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='5' fill='%230f3d38'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#1b1430;--lilac:#c8b5ff;--red:#ff5a36}
+:root{color-scheme:light;--ink:#14211f;--soft:#4c5b58;--green:#0f3d38;--line:#d5dcda;--pale:#f1f5f4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif}
-a{color:inherit;text-underline-offset:4px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,5.4vw,60px)}
-h2{font-size:clamp(32px,4vw,44px)}
-h3{font-size:28px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,52px)}
+h2{font-size:clamp(26px,2.6vw,32px)}
+h3{font-size:23px}
 p{margin:0;max-width:62ch}
 ul{margin:0;padding-left:1.1em}
-li+li{margin-top:6px}
-img{display:block;width:100%;height:auto;border-radius:10px}
-.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
-.in{max-width:1160px;margin:auto}
-.lilac{background:var(--lilac)}
-nav{display:flex;flex-wrap:wrap;gap:0 24px}
+li+li{margin-top:8px}
+img,.shot svg{display:block;width:100%;height:auto;border-radius:6px}
+.band{padding:clamp(48px,6vw,84px) max(5vw,20px)}
+.in{max-width:1120px;margin:auto}
+.pale{background:var(--pale)}
+.dark{background:var(--green);color:#fff}
+.dark :focus-visible{outline-color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:0 28px}
 nav a,.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.hero{padding-top:20px;padding-bottom:0;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:1.15fr 1fr;column-gap:5vw}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{padding-top:20px}
+.hero .in{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(40px,6vw,80px) 6vw;align-items:end}
 .hero nav{grid-column:1/-1}
-.intro{align-self:center;display:grid;gap:22px;padding-block:40px 64px}
+.intro{display:grid;gap:20px}
 .intro p{font-size:20px}
-.hand{width:100%;max-height:620px;align-self:end;margin-bottom:-30px}
-.links{display:flex;flex-wrap:wrap;gap:0 24px}
-.project{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center;margin-top:64px}
-.project.text{grid-template-columns:1fr;background:var(--red);border-radius:10px;padding:clamp(24px,4vw,48px)}
+.facts{grid-template-columns:1fr;gap:2px;border-left:1px solid #ffffff59;padding-left:28px}
+.facts dd+dt{margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px}
+.links .btn{background:#fff;color:var(--green);padding:0 20px;border-radius:6px;text-decoration:none}
+.links .btn:hover{background:#dfe9e7}
+.project{display:grid;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
 .project>div{display:grid;gap:14px}
-.shot{background:var(--lilac);padding:clamp(14px,2.5vw,32px);border-radius:10px}
-.stack{font-weight:600}
-.cols{display:grid;grid-template-columns:1fr 1.6fr;gap:32px 5vw}
+.shot{border:1px solid var(--line);border-radius:7px}
+.stack,.date{color:var(--soft)}
+.stack{font-size:16px}
+.cols{display:grid;grid-template-columns:1fr 2.4fr;gap:28px 5vw}
 .cols>div{display:grid;gap:14px;align-content:start}
-dl{margin:0;display:grid;grid-template-columns:9em 1fr;gap:12px 20px}
+dl{margin:0;display:grid;grid-template-columns:9em 1fr;gap:14px 20px}
 dt{font-weight:700}
 dd{margin:0}
-.dark{background:var(--ink);color:#fff}
-.dark :focus-visible{outline-color:#fff}
 @media(max-width:760px){
 .hero .in,.project,.cols{grid-template-columns:1fr}
-.intro{padding-bottom:16px}
-.hand{max-height:380px}
+.project{gap:24px}
+nav{gap:0 18px;font-size:16px}
 dl{grid-template-columns:1fr;gap:2px}
-dd{margin-bottom:14px}
+dd+dt{margin-top:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="band hero lilac">
+<header class="band hero dark">
 <div class="in">
 <nav aria-label="Main">
-<a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#background">Background</a><a href="#contact">Contact</a>
+<a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#background">Background</a><a href="#contact">Contact</a>
 </nav>
 <div class="intro">
 <h1>Ahmad Iqbal Azhari</h1>
 <p>I'm a software engineering student in Malaysia. I build web systems from the database to the screen, mostly with TypeScript, NestJS and Next.js.</p>
-<p>I graduate in October 2027.</p>
-<div class="links"><a href="https://github.com/IqbalAzhari24">GitHub</a><a href="https://www.linkedin.com/in/iqbal-azhari-1735a0254">LinkedIn</a></div>
+<div class="links"><a class="btn" href="mailto:theahmadiqbal24@gmail.com">Email me</a><a href="https://github.com/IqbalAzhari24">GitHub</a><a href="https://www.linkedin.com/in/iqbal-azhari-1735a0254">LinkedIn</a></div>
 </div>
-<svg class="hand" viewBox="0 0 400 480" role="img" aria-label="An open hand with its 21 joints marked, the way my sign language translator tracks it">
-<g fill="none" stroke="#ff5a36" stroke-width="60" stroke-linecap="round" stroke-linejoin="round">
-<path fill="#ff5a36" d="M200 440 140 400 140 255 190 240 238 252 282 285 262 420Z"/>
-<path d="M200 440 140 400 95 350 62 305 40 272M140 255 122 175 113 125 106 80M190 240 187 150 186 92 185 45M238 252 248 168 254 115 259 72M282 285 308 220 324 178 338 142M200 440V480"/>
-</g>
-<path fill="none" stroke="#1b1430" stroke-width="4" stroke-linejoin="round" d="M200 440 140 400 95 350 62 305 40 272M200 440 140 255 122 175 113 125 106 80M140 255 190 240 238 252 282 285 200 440M190 240 187 150 186 92 185 45M238 252 248 168 254 115 259 72M282 285 308 220 324 178 338 142"/>
-<path stroke="#1b1430" stroke-width="22" stroke-linecap="round" d="M200 440h0M140 400h0M95 350h0M62 305h0M40 272h0M140 255h0M122 175h0M113 125h0M106 80h0M190 240h0M187 150h0M186 92h0M185 45h0M238 252h0M248 168h0M254 115h0M259 72h0M282 285h0M308 220h0M324 178h0M338 142h0"/>
-<path stroke="#fff" stroke-width="12" stroke-linecap="round" d="M200 440h0M140 400h0M95 350h0M62 305h0M40 272h0M140 255h0M122 175h0M113 125h0M106 80h0M190 240h0M187 150h0M186 92h0M185 45h0M238 252h0M248 168h0M254 115h0M259 72h0M282 285h0M308 220h0M324 178h0M338 142h0"/>
-</svg>
+<dl class="facts">
+<dt>Currently</dt><dd>Software Engineer Intern, Bina Cloudtech</dd>
+<dt>Studying</dt><dd>Computer Science, Universiti Malaysia Terengganu</dd>
+<dt>Graduating</dt><dd>October 2027</dd>
+</dl>
 </div>
 </header>
 <main>
-<section class="band" id="projects">
+<section class="band" id="experience">
+<div class="in cols">
+<h2>Experience</h2>
+<div>
+<h3>Software Engineer Intern</h3>
+<p class="date">Bina Cloudtech Sdn Bhd, August 2026 to January 2027</p>
+<ul>
+<li>Built features across database, API and web for a facility maintenance platform: work orders, complaints, inventory and reporting.</li>
+<li>Strengthened role permissions, account sessions and the separation of each customer's data.</li>
+<li>Reworked inventory so store balances match item totals.</li>
+<li>Included automated tests in about 9 in 10 backend pull requests.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="band pale" id="projects">
 <div class="in">
 <h2>Projects</h2>
 <article class="project">
@@ -94,10 +109,15 @@ dd{margin-bottom:14px}
 <div class="links"><a href="https://github.com/IqbalAzhari24/AI-Car-Wash">Code</a></div>
 </div>
 </article>
-<article class="project text">
+<article class="project">
+<div class="shot"><svg viewBox="-190 0 768 480" role="img" aria-label="Diagram of a hand with its 21 tracked joints marked">
+<path fill="#0f3d38" d="M-190 0h768v480h-768z"/>
+<path fill="none" stroke="#8fc4ba" stroke-width="3" stroke-linejoin="round" d="M200 440 140 400 95 350 62 305 40 272M200 440 140 255 122 175 113 125 106 80M140 255 190 240 238 252 282 285 200 440M190 240 187 150 186 92 185 45M238 252 248 168 254 115 259 72M282 285 308 220 324 178 338 142"/>
+<path stroke="#fff" stroke-width="13" stroke-linecap="round" d="M200 440h0M140 400h0M95 350h0M62 305h0M40 272h0M140 255h0M122 175h0M113 125h0M106 80h0M190 240h0M187 150h0M186 92h0M185 45h0M238 252h0M248 168h0M254 115h0M259 72h0M282 285h0M308 220h0M324 178h0M338 142h0"/>
+</svg></div>
 <div>
 <h3>Sign Language Translator</h3>
-<p>Recognises 10 Bahasa Isyarat Malaysia signs from a webcam, then shows and speaks the word. It tracks the joints of the hand, as in the drawing at the top of this page, and a small neural network reads the movement.</p>
+<p>Recognises 10 Bahasa Isyarat Malaysia signs from a webcam, then shows and speaks the word. It tracks 21 joints on the hand, and a small neural network reads the movement.</p>
 <p class="stack">Python, FastAPI, PyTorch, MediaPipe, React</p>
 <div class="links"><a href="https://github.com/IqbalAzhari24/Sign-language-translator">Code</a></div>
 </div>
@@ -112,21 +132,6 @@ dd{margin-bottom:14px}
 <div class="links"><a href="https://github.com/IqbalAzhari24/World-cup-AI-predictor">Code</a></div>
 </div>
 </article>
-</div>
-</section>
-<section class="band lilac" id="experience">
-<div class="in cols">
-<h2>Experience</h2>
-<div>
-<h3>Software Engineer Intern</h3>
-<p>Bina Cloudtech Sdn Bhd, August 2026 to January 2027</p>
-<ul>
-<li>Built features across database, API and web for a facility maintenance platform: work orders, complaints, inventory and reporting.</li>
-<li>Strengthened role permissions, account sessions and the separation of each customer's data.</li>
-<li>Reworked inventory so store balances match item totals.</li>
-<li>Included automated tests in about 9 in 10 backend pull requests.</li>
-</ul>
-</div>
 </div>
 </section>
 <section class="band" id="background">
@@ -147,7 +152,7 @@ dd{margin-bottom:14px}
 <div class="in cols">
 <h2>Contact</h2>
 <div>
-<p>The best way to reach me is a message on LinkedIn.</p>
+<p>Email is the best way to reach me: <a href="mailto:theahmadiqbal24@gmail.com">theahmadiqbal24@gmail.com</a></p>
 <div class="links"><a href="https://www.linkedin.com/in/iqbal-azhari-1735a0254">LinkedIn</a><a href="https://github.com/IqbalAzhari24">GitHub</a></div>
 </div>
 </div>
